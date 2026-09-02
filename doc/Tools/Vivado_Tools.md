@@ -128,6 +128,7 @@ Vitis 是 **软件与系统级开发平台**，专为 Zynq / Versal 等嵌入式
 UltraScale是7系列之后的新一代架构，核心改进是重新设计的CLB和路由结构，大幅提升设计收敛速度和资源利用率。
 
 #### 2.2.1 UltraScale（20nm）**
+
 - 定位：从中端到高端的纯FPGA
 - 子系列：Kintex UltraScale、Virtex UltraScale
 - 特点：
@@ -136,10 +137,12 @@ UltraScale是7系列之后的新一代架构，核心改进是重新设计的CLB
   - 首次引入功耗优化布线算法
 
 #### 2.2.2 UltraScale+（16nm，台积电FinFET）**
-- 定位：UltraScale的工艺增强版，覆盖从FPGA到异构SoC
-- 纯FPGA子系列：
-  - **Kintex UltraScale+**：高性价比，适合100G网络、视频处理
-  - **Virtex UltraScale+**：旗舰FPGA，支持HBM集成、600G+网络、大型ASIC原型
+
+定位：UltraScale的工艺增强版，覆盖从FPGA到异构SoC
+
+纯FPGA子系列：
+- **Kintex UltraScale+**：高性价比，适合100G网络、视频处理
+- **Virtex UltraScale+**：旗舰FPGA，支持HBM集成、600G+网络、大型ASIC原型
 - 关键技术：
   - **HBM（高带宽存储器）集成**：部分Virtex UltraScale+型号直接在封装内集成HBM2，提供最高460 GB/s带宽，大幅简化PCB设计
   - **第三代SSI**：支持有源/无源中介层混合互联
@@ -194,6 +197,7 @@ Versal是首款自适应计算加速平台（ACAP），采用台积电7nm工艺�
 - **Versal HBM**：集成HBM2e，面向高带宽存储需求
 
 #### 2.4.3 关键特性
+
 - **片上网络（NoC）**：全芯片级高速互联，解决传统FPGA布线瓶颈
 - **可编程I/O**：支持PCIe Gen5、CCIX、112G PAM4收发器
 - **软件可编程性**：首次明确面向软件和数据科学家，支持高阶综合和框架（Vitis AI）
