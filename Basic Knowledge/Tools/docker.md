@@ -1,14 +1,16 @@
 # Docker 容器化开发学习笔记
 
-根据你采用的框架，以下是完整的 Docker 学习笔记。
-
 ## 一、概要介绍与环境搭建
 
 ### 1.1 Docker 概要介绍
 
+---
+
 #### 1.1.1 Docker 是什么
 
 Docker 是一个开源的**容器化平台**，用于开发、发布和运行应用程序。它通过将应用及其依赖打包到轻量级、可移植的**容器**中，实现"一次构建，到处运行"。
+
+---
 
 #### 1.1.2 核心价值
 
@@ -16,6 +18,8 @@ Docker 是一个开源的**容器化平台**，用于开发、发布和运行应
 - **快速交付**：秒级启动，加速开发迭代和部署流程
 - **资源高效**：相比虚拟机，容器共享宿主机内核，占用资源少
 - **易于编排**：配合 Docker Compose、Kubernetes 实现复杂应用的自动化管理
+
+---
 
 #### 1.1.3 核心概念
 
@@ -26,6 +30,8 @@ Docker 是一个开源的**容器化平台**，用于开发、发布和运行应
 | **仓库（Registry）** | 存储和分发镜像的服务，如 Docker Hub |
 | **Dockerfile** | 定义如何构建镜像的文本文件 |
 | **Compose** | 定义和运行多容器应用的工具 |
+
+---
 
 #### 1.1.4 架构概览
 
@@ -47,12 +53,16 @@ Docker 采用 **客户端-服务端（C/S）架构**：
 - **Docker Daemon（dockerd）**：管理镜像、容器、网络、卷
 - **containerd / runc**：底层容器运行时，负责实际创建和运行容器
 
+---
+
 #### 1.1.5 技术基础
 
 Docker 依赖 Linux 内核三大特性：
 - **Namespace**：资源隔离（进程、网络、挂载点等）
 - **Cgroups**：资源限制（CPU、内存、I/O）
 - **UnionFS**：分层文件系统，实现镜像的共享与复用
+
+---
 
 #### 1.1.6 适用场景
 
@@ -113,6 +123,8 @@ docker run hello-world
 
 容器是镜像的运行时实例。镜像与容器的关系类似于面向对象编程中的**类与实例**——镜像是静态定义，容器是镜像运行时的实体。容器是一个轻量级、可移植的独立运行环境，包含应用运行所需的一切，不依赖宿主机上已安装的内容。
 
+---
+
 ### 2.2 容器 vs 虚拟机
 
 | 维度 | 容器 | 虚拟机 |
@@ -123,6 +135,8 @@ docker run hello-world
 
 Docker 容器在性能上接近原生，但隔离性弱于虚拟机。
 
+---
+
 ### 2.3 生命周期与常用命令
 
 ```bash
@@ -132,6 +146,7 @@ docker stop app                               # 停止
 docker start app                              # 启动已停止的
 docker rm app                                 # 删除
 ```
+---
 
 ### 2.4 进入容器与日志
 
@@ -139,6 +154,8 @@ docker rm app                                 # 删除
 docker exec -it app /bin/bash    # 进入容器交互式 shell
 docker logs -f app               # 实时查看日志
 ```
+
+---
 
 ### 2.5 资源限制
 
@@ -156,6 +173,8 @@ docker run --cpus=1.5 -m 512m nginx
 
 Docker 镜像是一个**只读模板**，采用**分层存储**。每一层都是只读的，容器运行时在镜像顶部添加一个可写层。镜像不可变——构建后无法修改，只能创建新镜像，这保证了生产环境与开发测试环境的一致性。
 
+---
+
 ### 3.2 常用命令
 
 ```bash
@@ -164,6 +183,8 @@ docker images                 # 列出本地镜像
 docker rmi nginx:1.25         # 删除
 docker history nginx:1.25     # 查看分层历史
 ```
+
+---
 
 ### 3.3 Dockerfile 详解
 
@@ -239,6 +260,7 @@ docker run --tmpfs /app/temp nginx
 
 Volume 数据存储在 Docker 管理的位置，可通过 `docker run --rm -v mydata:/data -v $(pwd):/backup alpine tar czf /backup/data.tar.gz -C /data .` 进行备份。
 
+---
 
 ## 四、网络（Network）
 
@@ -275,6 +297,7 @@ docker run -p 8080:80 nginx   # 将宿主机 8080 映射到容器 80
 
 容器默认不对外暴露端口，必须通过 `-p` 或 `--publish` 显式发布。
 
+---
 
 ## 五、镜像仓库（Registry）
 
@@ -331,6 +354,7 @@ docker image prune -a              # 清理未使用镜像
 docker system prune -a --volumes   # 彻底清理
 ```
 
+---
 
 ## 六、Docker Compose
 
@@ -404,6 +428,7 @@ docker compose exec app sh    # 进入容器
 docker compose run --rm app test  # 一次性任务
 ```
 
+---
 
 ## 七、底层原理
 
@@ -436,6 +461,7 @@ Docker 守护进程（`dockerd`）处理容器的启动/停止，底层通过 `l
 
 **Kubernetes 与 Docker**：从 K8s 1.24 起，dockershim（Docker 作为容器运行时的特殊集成）已被移除。K8s 现在直接使用 containerd 或 CRI-O 作为运行时，但 Docker 构建的镜像仍然兼容。
 
+---
 
 ## 八、实战化开发指南
 
@@ -459,6 +485,8 @@ services:
     image: postgres:15
 ```
 
+---
+
 ### CI/CD 集成
 
 典型流水线：**构建镜像 → 运行测试 → 扫描漏洞 → 推送仓库 → 部署**。
@@ -469,6 +497,8 @@ docker run --rm myapp:$CI_COMMIT_SHA npm test
 trivy image --severity CRITICAL myapp:$CI_COMMIT_SHA
 docker push myapp:$CI_COMMIT_SHA
 ```
+
+---
 
 ### 生产部署最佳实践
 
@@ -501,6 +531,7 @@ docker system prune                                   # 清理
 
 **macOS 磁盘文件过大**：Docker Desktop 的磁盘镜像文件可移动位置或调整最大大小。
 
+---
 
 ## 九、进阶与生态
 
@@ -536,4 +567,3 @@ K8s 使用 containerd 作为默认运行时，Docker 构建的镜像仍然可直
 - **Compose 规范**：https://compose-spec.io
 
 
-以上笔记覆盖了你框架中的全部九个板块，在"〇、环境搭建"开头新增了 **Docker 概要介绍**，包含定义、核心价值、核心概念、架构、技术基础、适用场景和发展简史，帮助你在动手前建立整体认知。建议在学习过程中结合实际项目动手验证，尤其是网络、数据持久化和 Compose 部分。
