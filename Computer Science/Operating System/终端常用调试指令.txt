@@ -1,0 +1,25 @@
+终端常用调试指令
+riscv64-unknown-elf-gcc -g -nostdlib -fno-builtin -march=rv32g -mabi=ilp32 -Wall main.c -Ttext=0x80000000 -o main.elf
+riscv32-unknown-elf-gcc -g -nostdlib -fno-builtin -Wall main.c -Ttext=0x80000000 -o main.elf
+
+riscv64-unknown-elf-gcc -g -nostdlib -fno-builtin -march=rv32g -mabi=ilp32 -Wall main.c -Ttext=0x80000000 -Wl,-e,_start  -o main.elfrir
+
+
+---
+
+qemu-system-riscv32 -nographic -smp 1 -machine virt -bios none -kernel ./a.out -s -S
+
+riscv32-unknown-elf-gdb a.out
+
+gdb-multiarch a.out
+
+set architecture riscv:rv32
+
+gdb-multiarch test.elf -q -x
+
+---
+gdbinit 
+set disassemble-next-line on 
+break _start
+target remote : 1234
+_
